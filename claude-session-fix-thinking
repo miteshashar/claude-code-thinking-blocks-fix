@@ -20,12 +20,13 @@
 #
 
 import json
+import os
 import sys
 import shutil
 from pathlib import Path
 import time
 
-CLAUDE_DIR = Path.home() / ".claude"
+CLAUDE_DIR = Path(os.environ['CLAUDE_CONFIG_DIR']) if 'CLAUDE_CONFIG_DIR' in os.environ else Path.home() / ".claude"
 
 
 def find_session_jsonl(session_id):
